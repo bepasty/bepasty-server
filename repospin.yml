@@ -1,5 +1,7 @@
-# Repospin "Try it live" demo: each visitor gets a private, temporary bepasty
+# Repospin "Try it live" demo: each visitor gets a private, temporary bepasty.
+# Not logged in: read only. Log in with the password "demo" for all permissions.
 env.BEPASTY_CONFIG: /app/docker/autoconfig.py
-env.BEPASTY_SITENAME: bepasty demo
-env.BEPASTY_SECRET_KEY: ""
-env.BEPASTY_DEFAULT_PERMISSIONS: read,create,list
+env.BEPASTY_SITENAME: bepasty demo - log in with password: demo
+env.BEPASTY_SECRET_KEY: @random
+env.BEPASTY_DEFAULT_PERMISSIONS: read
+env.BEPASTY_PERMISSIONS: {"demo": "admin,list,create,modify,read,delete"}
