@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 
@@ -26,6 +27,18 @@ if storage_filesystem_directory is not None:
 default_permissions = os.environ.get("BEPASTY_DEFAULT_PERMISSIONS")
 if default_permissions is not None:
     DEFAULT_PERMISSIONS = default_permissions
+
+permissions = os.environ.get("BEPASTY_PERMISSIONS")
+if permissions is not None:
+    try:
+        PERMISSIONS = json.loads(permissions)
+    except ValueError as err:
+        error_exit("Invalid BEPASTY_PERMISSIONS (must be JSON): %s" % str(err))
+    if not isinstance(PERMISSIONS, dict) or not all(
+        isinstance(k, str) and isinstance(v, str) for k, v in PERMISSIONS.items()
+    ):
+        error_exit('Invalid BEPASTY_PERMISSIONS: must map secrets to permissions, '
+                   'e.g. {"mysecret": "admin,list,create,modify,read,delete"}')
 
 max_allowed_file_size = os.environ.get("BEPASTY_MAX_ALLOWED_FILE_SIZE")
 if max_allowed_file_size is not None:
