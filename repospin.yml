@@ -1,0 +1,5 @@
+# Repospin "Try it live" demo: each visitor gets a private, temporary bepasty
+env.BEPASTY_CONFIG: /app/docker/autoconfig.py
+env.BEPASTY_SITENAME: bepasty demo
+env.BEPASTY_SECRET_KEY: ""
+env.BEPASTY_DEFAULT_PERMISSIONS: read,create,list
