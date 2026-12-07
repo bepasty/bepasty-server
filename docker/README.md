@@ -48,6 +48,8 @@ These match the bepasty options described in the [bepasty quickstart configurati
 * `BEPASTY_APP_BASE_PATH`
 * `BEPASTY_APP_STORAGE_FILESYSTEM_DIRECTORY`
 * `BEPASTY_DEFAULT_PERMISSIONS`
+* `BEPASTY_PERMISSIONS`: JSON mapping secrets to permissions, e.g.
+  `{"mysecret": "admin,list,create,modify,read,delete"}`
 * `BEPASTY_SECRET_KEY`
 * `BEPASTY_MAX_ALLOWED_FILE_SIZE`
 * `BEPASTY_MAX_BODY_SIZE`
