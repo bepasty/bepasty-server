@@ -2,6 +2,13 @@
 
 A Docker image that provides very basic configuration via environment variables.
 
+The published image is `ghcr.io/bepasty/bepasty-server`. Available tags are:
+
+* `master`: updated on pushes to the master branch.
+* Release versions, such as `1.3.0rc1`: updated when each release is published.
+* `latest`: updated when a release is published, including prereleases; it
+  does not necessarily mean the newest stable version.
+
 ## Notes
 
 * For a more advanced configuration mount a custom configuration to
@@ -12,8 +19,8 @@ A Docker image that provides very basic configuration via environment variables.
 ## Quickstart
 
 ```sh
-# build from the repository root
-docker build -f docker/Dockerfile -t bepasty .
+# pull the published image (or replace latest with a specific release tag)
+docker pull ghcr.io/bepasty/bepasty-server:latest
 
 # create datadir
 mkdir data
@@ -29,10 +36,13 @@ docker run -it \
    -v $PWD/data:/app/data \
    --env-file bepasty.env \
    -e BEPASTY_SITENAME=localhost \
-   bepasty
+   ghcr.io/bepasty/bepasty-server:latest
 
 # visit http://localhost:8000
 ```
+
+To build locally instead, run `docker build -f docker/Dockerfile -t bepasty .`
+from the repository root and use `bepasty` as the image name in `docker run`.
 
 ## Docker image environment variables
 

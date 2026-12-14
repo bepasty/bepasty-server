@@ -17,6 +17,10 @@ You can install Bepasty either from PyPI (latest release) or from the Git reposi
     # from Git repository
     pip install -e git+https://github.com/bepasty/bepasty-server.git#egg=bepasty-server
 
+A Docker image is also available as ``ghcr.io/bepasty/bepasty-server``.
+For available tags and instructions to pull, configure and run it, see the
+`Docker quickstart <https://github.com/bepasty/bepasty-server/blob/master/docker/README.md>`_.
+
 Configuring Bepasty
 -------------------
 Before you can use bepasty, you need to carefully configure it (it won't work in default configuration and most of
