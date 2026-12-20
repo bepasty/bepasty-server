@@ -7,6 +7,10 @@ documents, ..., binary).
 The documentation is there:
 https://bepasty-server.readthedocs.org/en/latest/
 
+The Docker image ``ghcr.io/bepasty/bepasty-server`` is available on GHCR.
+See the `Docker quickstart <https://github.com/bepasty/bepasty-server/blob/master/docker/README.md>`_
+for tags, configuration and usage.
+
 Features
 --------
 
