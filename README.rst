@@ -1,6 +1,10 @@
 bepasty
 =======
 
+.. image:: https://repospin.dev/badge.svg
+   :target: https://repospin.dev/r/bepasty/bepasty-server
+   :alt: Try it live
+
 bepasty is like a pastebin for all kinds of files (text, image, audio, video,
 documents, ..., binary).
 
