@@ -15,6 +15,11 @@ The published image is `ghcr.io/bepasty/bepasty-server`. Available tags are:
   `/etc/bepasty.conf`.
 * All data will be owned by UID 17357, to change this you can use the
   `--user <uid>` option from `docker run`.
+* Uploads are stored in `/app/data`, so mount a directory there to keep them.
+  The user the container runs as must be able to write to it, otherwise the
+  container exits at startup.
+* A custom configuration does not get this default: set
+  `STORAGE_FILESYSTEM_DIRECTORY = '/app/data'` in it.
 
 ## Quickstart
 
@@ -56,7 +61,7 @@ These match the bepasty options described in the [bepasty quickstart configurati
 
 * `BEPASTY_SITENAME` (**required**)
 * `BEPASTY_APP_BASE_PATH`
-* `BEPASTY_APP_STORAGE_FILESYSTEM_DIRECTORY`
+* `BEPASTY_STORAGE_FILESYSTEM_DIRECTORY` (default: `/app/data`)
 * `BEPASTY_DEFAULT_PERMISSIONS`
 * `BEPASTY_PERMISSIONS`: JSON mapping secrets to permissions, e.g.
   `{"mysecret": "admin,list,create,modify,read,delete"}`
