@@ -25,6 +25,7 @@ COPY --from=builder /app/env /app/env
 ENV WORKERS=4
 ENV LISTEN=0.0.0.0:8000
 ENV BEPASTY_CONFIG=/etc/bepasty.conf
+ENV BEPASTY_STORAGE_FILESYSTEM_DIRECTORY=/app/data
 COPY docker/autoconfig.py /etc/bepasty.conf
 
 # hadolint ignore=DL3066

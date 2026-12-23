@@ -86,6 +86,32 @@ jobs:
         done
         echo "Container did not become ready on :8000 in time"
         exit 1
+    - name: Uploads are stored in the mounted data directory
+      run: |
+        set -euo pipefail
+        # the data directory of the quickstart in docker/README.md, plus the
+        # permission to upload without logging in
+        mkdir data
+        sudo chown 17357:0 data
+        cid=$(docker run -d \
+          -e BEPASTY_SITENAME="CI Test Instance" \
+          -e BEPASTY_SECRET_KEY="ci-test-secret-key-change-me" \
+          -e BEPASTY_DEFAULT_PERMISSIONS="create" \
+          -v "$PWD/data:/app/data" \
+          -p 8000:8000 \
+          bepasty-ci:${{ github.sha }})
+        trap 'docker logs "$cid" || true; docker rm -f "$cid" || true; sudo rm -rf data' EXIT
+        for i in $(seq 1 30); do
+          if curl -fsS http://127.0.0.1:8000/ >/dev/null; then
+            curl -fsS -o /dev/null -F text=hello -F filename=hello.txt -F contenttype=text/plain \
+              http://127.0.0.1:8000/+upload
+            ls data/*.meta data/*.data
+            exit 0
+          fi
+          sleep 1
+        done
+        echo "Container did not become ready on :8000 in time"
+        exit 1
 
   pytest:
 
